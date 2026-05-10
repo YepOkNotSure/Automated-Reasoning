@@ -1362,16 +1362,7 @@ class Imp_Solver_Term(Solver):
                     self.rule_steps += 1
                     self.trace_sequent("?R (atom overlap)", left, new_right, depth)
                     return True, left, new_right
-
-        # # Fallback: any unused existing term
-        # shuffled_left = [f for f in shuffled_left if isinstance(f, ForAll)]
-        # shuffled_right = [f for f in shuffled_right if isinstance(f, Exists)]
-
-        # # Soft preference: 80% sort by ground richness, 20% leave shuffled
-        # if self.rng.random() < 0.8:
-        #     shuffled_left.sort(key=self.ground_richness, reverse=True)
-        #     shuffled_right.sort(key=self.ground_richness, reverse=True)
-
+        # !L fallback
         for f in self.left_forall_inner_first(shuffled_left):
             if not isinstance(f, ForAll):
                 continue
@@ -1393,7 +1384,7 @@ class Imp_Solver_Term(Solver):
                 self.rule_steps += 1
                 self.trace_sequent("!L (fallback)", new_left, right, depth)
                 return True, new_left, right
-
+        # ?R Fallback
         for f in self.right_exists_inner_first(shuffled_right):
             if not isinstance(f, Exists):
                 continue
@@ -1975,6 +1966,7 @@ baseline_rng = random.Random(seed)
 term_rng = random.Random(seed)
 term_branch_rng = random.Random(seed)
 
+# Note that branches equates to recursive calls
 max_time = 60
 max_depth = 3000
 max_branches = 50000000
