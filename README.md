@@ -12,10 +12,10 @@ P(a) -> Q(a)
 (! x. P(x)) -> P(a)
 ```
 
-Run the Python file in [Primary System](Primary%20System/) **from the repository root**. This command finds it without requiring you to type its full filename.
+Run [the prover](Primary%20System/prover.py) from the repository root.
 
 ```sh
-python -c "from pathlib import Path; import runpy; runpy.run_path(str(next(Path('Primary System').glob('*.py'))), run_name='__main__')"
+python "Primary System/prover.py"
 ```
 
 Each solver should report **2 valid, 1 invalid and 0 unknown**. The second implication fails because knowing `P(a)` tells us nothing about `Q(a)`. The third follows because a property that holds for every object holds for `a`.

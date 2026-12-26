@@ -1959,7 +1959,7 @@ with open("testing_log.txt", "a", encoding="utf-8") as log_file:
 
 sys.setrecursionlimit(10000)
 
-seed = 2807900
+seed = 42
 
 # Use separate RNG objects so one solver does not advance another solver's RNG state.
 baseline_rng = random.Random(seed)
